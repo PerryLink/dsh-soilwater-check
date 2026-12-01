@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-soilwater-check-hero-zh-light.webp" width="100%" alt="dsh-soilwater-check 配图：左列是插件名与价值句；右侧是一份监测台账第 1 行——S1 表层土、砷、结果 80、限值 60、判定写「达标」；下方 SW-005 三栏联动标出 80 > 60 与判定不符，差异落在第 1 行 · field exceed；报告 1 条差异、0 条未执行，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-zh-light.webp" width="100%" alt="dsh-soilwater-check 配图：左列是插件名与价值句；右侧是一份监测台账第 1 行——S1 表层土、砷、结果 80、限值 60、判定写「达标」；下方 SW-005 三栏联动标出 80 > 60 与判定不符，差异落在第 1 行 · field exceed；报告 1 条差异、0 条未执行，结论留给审核人">
 </picture>
 
 # dsh-soilwater-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 ## 它是什么
 
-![dsh-soilwater-check 真实终端运行](docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -53,8 +53,8 @@ dsh plugin --profile <name> add dsh-soilwater-check
 - **它交什么**：一份「哪一行、哪一栏、差什么、怎么补」的清单；没能执行的检查逐条列入 `skipped` 并写明原因。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check 结构图：同一份台账按三种作用域核对——表头（SW-007）、单行×栏（SW-001/002/003/004/008）、跨行·跨栏（SW-006 样品编号唯一、SW-005 结果×限值×判定）；差异回到行号与栏名，issues[] 与 skipped[] 汇入同一份报告，右侧注明证据分级与引文缺口，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check 结构图：同一份台账按三种作用域核对——表头（SW-007）、单行×栏（SW-001/002/003/004/008）、跨行·跨栏（SW-006 样品编号唯一、SW-005 结果×限值×判定）；差异回到行号与栏名，issues[] 与 skipped[] 汇入同一份报告，右侧注明证据分级与引文缺口，结论留给审核人">
 </picture>
 
 ## 三步上手

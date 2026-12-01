@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: à esquerda o nome e as frases de valor; à direita a linha 1 de um registo de monitorização (S1 solo superficial, arsénio, resultado 80, limite 60, veredicto «pass») e, abaixo, a verificação de três colunas SW-005 que mostra 80 > 60 face a esse veredicto, localizada na linha 1 · field exceed; uma diferença, nenhuma verificação por executar e o veredicto com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: à esquerda o nome e as frases de valor; à direita a linha 1 de um registo de monitorização (S1 solo superficial, arsénio, resultado 80, limite 60, veredicto «pass») e, abaixo, a verificação de três colunas SW-005 que mostra 80 > 60 face a esse veredicto, localizada na linha 1 · field exceed; uma diferença, nenhuma verificação por executar e o veredicto com o revisor">
 </picture>
 
 # dsh-soilwater-check
@@ -47,11 +47,11 @@ Não decide conformidade, não atribui responsabilidades e não substitui o revi
 - **O que recebe**: uma lista de «que linha, que coluna, o que falta, como corrigir»; cada verificação que não pôde ser executada aparece em `skipped` com o motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-soilwater-check: o mesmo registo verificado em três âmbitos — cabeçalho (SW-007), células de cada linha (SW-001/002/003/004/008) e relações entre linhas ou colunas (SW-006 unicidade da amostra, SW-005 resultado × limite × veredicto); cada diferença volta à linha e à coluna, issues[] e skipped[] alimentam um só relatório, a coluna da direita mostra a relação entre evidência e gravidade e a lacuna de citações, e o veredicto fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-soilwater-check: o mesmo registo verificado em três âmbitos — cabeçalho (SW-007), células de cada linha (SW-001/002/003/004/008) e relações entre linhas ou colunas (SW-006 unicidade da amostra, SW-005 resultado × limite × veredicto); cada diferença volta à linha e à coluna, issues[] e skipped[] alimentam um só relatório, a coluna da direita mostra a relação entre evidência e gravidade e a lacuna de citações, e o veredicto fica com o revisor">
 </picture>
 
-![dsh-soilwater-check: execução real de terminal](docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

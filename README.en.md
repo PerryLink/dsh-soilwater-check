@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: plugin name and value lines on the left; on the right row 1 of a monitoring register (S1 topsoil, arsenic, result 80, limit 60, verdict pass), and below it SW-005's three-column check showing 80 > 60 against that verdict, located at row 1 · field exceed; one finding, nothing skipped, the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: plugin name and value lines on the left; on the right row 1 of a monitoring register (S1 topsoil, arsenic, result 80, limit 60, verdict pass), and below it SW-005's three-column check showing 80 > 60 against that verdict, located at row 1 · field exceed; one finding, nothing skipped, the verdict stays with the reviewer">
 </picture>
 
 # dsh-soilwater-check
@@ -49,8 +49,8 @@ It does not decide compliance, does not find liability, and does not replace the
 - **What you get back**: a list of "which row, which column, what is missing, how to fix it"; every check that could not run is listed in `skipped` with its reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check structure: one register checked at three scopes — header (SW-007), each row's cells (SW-001/002/003/004/008), and cross-row or cross-column relations (SW-006 unique sample numbers, SW-005 result × limit × verdict); findings carry a row and column locator, issues[] and skipped[] feed one report, the right column shows the evidence-to-severity rule and the citation gap, and the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check structure: one register checked at three scopes — header (SW-007), each row's cells (SW-001/002/003/004/008), and cross-row or cross-column relations (SW-006 unique sample numbers, SW-005 result × limit × verdict); findings carry a row and column locator, issues[] and skipped[] feed one report, the right column shows the evidence-to-severity rule and the citation gap, and the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -139,7 +139,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-soilwater-check: real terminal run](docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर निगरानी रजिस्टर की पंक्ति 1 (S1 सतही मिट्टी, आर्सेनिक, परिणाम 80, सीमा 60, निर्णय «pass») और उसके नीचे SW-005 की तीन-कॉलम जाँच जो 80 > 60 को उस निर्णय के सामने दिखाती है, स्थान पंक्ति 1 · field exceed; एक अंतर, कोई जाँच नहीं छूटी और निर्णय समीक्षक के पास">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर निगरानी रजिस्टर की पंक्ति 1 (S1 सतही मिट्टी, आर्सेनिक, परिणाम 80, सीमा 60, निर्णय «pass») और उसके नीचे SW-005 की तीन-कॉलम जाँच जो 80 > 60 को उस निर्णय के सामने दिखाती है, स्थान पंक्ति 1 · field exceed; एक अंतर, कोई जाँच नहीं छूटी और निर्णय समीक्षक के पास">
 </picture>
 
 # dsh-soilwater-check
@@ -47,11 +47,11 @@ dsh plugin --profile <name> add dsh-soilwater-check
 - **आपको क्या मिलता है**: «कौन-सी पंक्ति, कौन-सा कॉलम, क्या कमी है, कैसे सुधारें» की सूची; हर वह जाँच जो नहीं चल पाई, `skipped` में कारण के साथ दर्ज होती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check की संरचना: एक ही रजिस्टर तीन क्षेत्रों में जाँचा जाता है — हेडर (SW-007), प्रत्येक पंक्ति के कक्ष (SW-001/002/003/004/008) और पंक्ति-पार या कॉलम-पार संबंध (SW-006 नमूना-संख्या की विशिष्टता, SW-005 परिणाम × सीमा × निर्णय); प्रत्येक अंतर पंक्ति और कॉलम पर लौटता है, issues[] और skipped[] एक ही रिपोर्ट में मिलते हैं, दाईं ओर साक्ष्य-से-गंभीरता नियम और उद्धरण की कमी दिखती है, और निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check की संरचना: एक ही रजिस्टर तीन क्षेत्रों में जाँचा जाता है — हेडर (SW-007), प्रत्येक पंक्ति के कक्ष (SW-001/002/003/004/008) और पंक्ति-पार या कॉलम-पार संबंध (SW-006 नमूना-संख्या की विशिष्टता, SW-005 परिणाम × सीमा × निर्णय); प्रत्येक अंतर पंक्ति और कॉलम पर लौटता है, issues[] और skipped[] एक ही रिपोर्ट में मिलते हैं, दाईं ओर साक्ष्य-से-गंभीरता नियम और उद्धरण की कमी दिखती है, और निर्णय समीक्षक के पास रहता है">
 </picture>
 
-![dsh-soilwater-check का असली टर्मिनल रन](docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
