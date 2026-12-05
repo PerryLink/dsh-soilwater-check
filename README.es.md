@@ -11,7 +11,7 @@
 
 Un plugin verificador de solo datos para DeepSeek Harness: lee un registro de monitoreo (la cabecera del proyecto más una fila por punto y parámetro), aplica el paquete de reglas versionado que incluye (SW-001..SW-008) y enumera solo las diferencias que puede señalar dentro del material: nunca un veredicto de cumplimiento, nunca una atribución de responsabilidad.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
