@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `soilwater_check` output on the committed `samples/quickstart/input/SW-001-unsafe.json` material (1 warn: row 1 has both pointName and parameter empty, with its clause source and review suggestion; the cited HJ 25.1—2019 clause number could not be obtained and the report states it does not fabricate quotations; every check declared by the rule pack was executed). `capture.json` and `screenshots.json` now record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus the input construction. README version lines synced to 0.2.18. The generated hero/flow/demo images stay in `docs/assets/` as illustrative mockups. No code/API change.
+
 ## [0.2.17] - 2026-12-13
 
 ### Fixed

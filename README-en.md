@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: plugin name and value lines on the left; on the right row 1 of a monitoring register (S1 topsoil, arsenic, result 80, limit 60, verdict pass), and below it SW-005's three-column check showing 80 > 60 against that verdict, located at row 1 · field exceed; one finding, nothing skipped, the verdict stays with the reviewer">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soilwater-check real tool-result card: the soilwater_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine monitoring-ledger check report (1 warn: row 1 has both pointName and parameter empty; the cited HJ 25.1—2019 clause number could not be obtained this time and the report states it does not fabricate quotations; every check declared by the rule pack was executed)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>soilwater_check</code> tool result — the input is the repo's `samples/quickstart/input/SW-001-unsafe.json` (soil and groundwater monitoring-ledger material) and the output is the tool's genuine monitoring-ledger check report (1 warn: row 1 has both pointName and parameter empty; the cited HJ 25.1—2019 clause number could not be obtained this time and the report states it does not fabricate quotations; every check declared by the rule pack was executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-soilwater-check
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Check a soil and groundwater monitoring register for completeness and arithmetic consistency — you get a list of which row, which column, and what to fix; the verdict stays with the reviewer.**
 
@@ -366,6 +365,8 @@ Local sample run (needs `pnpm run build` first to produce `lib/`):
 ```sh
 node samples/quickstart/run.mjs --json
 ```
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`: `soilwater_check` was run for real on the repo's `samples/quickstart/input/SW-001-unsafe.json` (soil and groundwater monitoring-ledger material) (locally executing `tool.execute()` + `tool.output.render()`; inputs come from the repo's own `samples/quickstart` samples and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 The sample input lives in `samples/quickstart/input/` and the expected output in `samples/quickstart/expected/result.json`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero, hand-written SVG for the structure diagram) and are safe to re-run; the older single-skin flow diagram and demo images stay in `docs/assets/` for external deep links, while the READMEs reference only the light/dark pairs of the hero and flow-v5.
 

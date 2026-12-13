@@ -16,5 +16,48 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:42:34.510Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-soilwater-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-tt/toolview-soilwater-20261213/session.v4.jsonl",
+      "tool": "soilwater_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-tt/spec-dsh-soilwater-check.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-tt/scripts/capture-real.mjs <token-url-file> toolview-soilwater-20261213 soilwater_check docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "The input is the repo's committed samples/quickstart material (SW-001-unsafe.json), read through the shipped tool registered by the real plugin apply(); no network. The output is the tool's real render() text (report with its 检查时间 taken at the real run).",
+      "selectors": {
+        "tool_card": "[data-tool=\"soilwater_check\"]",
+        "card_state_ok": "[data-tool=\"soilwater_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"soilwater_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"soilwater_check\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"soilwater_check\" and the real input (the committed SW-001-unsafe.json material rendered as the card input JSON)",
+        "output section is the tool's real render() text: \"# dsh-soilwater-check 检查结果\", the 统计 line (错误 0 · 提示 1 · 参考 0), the SW-001 empty-pointName/parameter warning and the no-fabricated-citation note",
+        "the output carries the clause source and review suggestion for the finding",
+        "input construction recorded: the material is the repo's committed samples/quickstart input; no network",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "ea9f947fcdca9261a2f5ec70318004014772dc57ca3463b412c3269b40d92121",
+      "image_bytes": 135091,
+      "session_fixture_sha256": "637656dc4449ffddac3090556a4df631126409ac329eae72265e68c37d7530be",
+      "spec_sha256": "15a1c13bb34ff55147dd8069508963d4cea47ac19e56f659f744773f7b7210a3",
+      "alt": "dsh-soilwater-check real tool-result card: the soilwater_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine monitoring-ledger check report (1 warn: row 1 has both pointName and parameter empty; the cited HJ 25.1—2019 clause number could not be obtained this time and the report states it does not fabricate quotations; every check declared by the rule pack was executed)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>soilwater_check</code> tool result — the input is the repo's `samples/quickstart/input/SW-001-unsafe.json` (soil and groundwater monitoring-ledger material) and the output is the tool's genuine monitoring-ledger check report (1 warn: row 1 has both pointName and parameter empty; the cited HJ 25.1—2019 clause number could not be obtained this time and the report states it does not fabricate quotations; every check declared by the rule pack was executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png"
 }

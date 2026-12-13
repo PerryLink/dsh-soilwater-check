@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: à esquerda o nome e as frases de valor; à direita a linha 1 de um registo de monitorização (S1 solo superficial, arsénio, resultado 80, limite 60, veredicto «pass») e, abaixo, a verificação de três colunas SW-005 que mostra 80 > 60 face a esse veredicto, localizada na linha 1 · field exceed; uma diferença, nenhuma verificação por executar e o veredicto com o revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-soilwater-check: a chamada soilwater_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação do registo de monitorização (1 warn: a linha 1 tem pointName e parameter vazios; o número da cláusula HJ 25.1—2019 não foi obtido e o relatório declara que não fabrica citações; todas as verificações declaradas pelo pacote de regras foram executadas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>soilwater_check</code> — a entrada é o `samples/quickstart/input/SW-001-unsafe.json` do repositório (material do registo de monitorização de solo e águas subterrâneas) e a saída é relatório de verificação do registo de monitorização (1 warn: a linha 1 tem pointName e parameter vazios; o número da cláusula HJ 25.1—2019 não foi obtido e o relatório declara que não fabrica citações; todas as verificações declaradas pelo pacote de regras foram executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-soilwater-check
 
-Versão atual `0.2.17`。
+Versão atual `0.2.18`。
 
 **Verifique um registo de monitorização de solo e águas subterrâneas quanto à integridade e à coerência aritmética — recebe uma lista de que linha, que coluna e o que corrigir; o veredicto fica com o revisor.**
 
@@ -366,6 +365,8 @@ Execução local da amostra (requer `pnpm run build` antes para produzir `lib/`)
 ```sh
 node samples/quickstart/run.mjs --json
 ```
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`: `soilwater_check` foi executada de verdade sobre o `samples/quickstart/input/SW-001-unsafe.json` do repositório (material do registo de monitorização de solo e águas subterrâneas) (execução local de `tool.execute()` + `tool.output.render()`; as entradas vêm das amostras `samples/quickstart` do repositório e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 A entrada da amostra está em `samples/quickstart/input/` e a saída esperada em `samples/quickstart/expected/result.json`. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para a imagem principal e SVG escrito à mão para o diagrama de estrutura) e podem ser reexecutadas; o diagrama de fluxo e as imagens de demonstração de uma só versão permanecem em `docs/assets/` para ligações externas, enquanto os README referenciam apenas o par claro/escuro da imagem principal e do flow-v5.
 

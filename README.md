@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-zh-light.webp" width="100%" alt="dsh-soilwater-check 配图：左列是插件名与价值句；右侧是一份监测台账第 1 行——S1 表层土、砷、结果 80、限值 60、判定写「达标」；下方 SW-005 三栏联动标出 80 > 60 与判定不符，差异落在第 1 行 · field exceed；报告 1 条差异、0 条未执行，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soilwater-check 真实工具结果卡片：DeepSeek Harness Web UI 中 soilwater_check 工具调用展开后的输入参数与工具真实返回的监测台账检查报告（1 条 warn：第 1 行 pointName、parameter 两栏为空；所引 HJ 25.1—2019 的条号本次未取得，报告如实写明不伪造引文；规则集声明的全部检查项均已执行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>soilwater_check</code> 工具结果的真实渲染——输入为仓内 `samples/quickstart/input/SW-001-unsafe.json`（土壤与地下水监测台账材料），输出是工具真实返回的监测台账检查报告（1 条 warn：第 1 行 pointName、parameter 两栏为空；所引 HJ 25.1—2019 的条号本次未取得，报告如实写明不伪造引文；规则集声明的全部检查项均已执行）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-soilwater-check
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **核对土壤与地下水监测台账的齐备与算术自洽——输出「哪一行、哪一栏、差什么」的清单，结论留给审核人。**
 
@@ -358,6 +357,8 @@ pnpm pack                                           # 发布 tarball
 ```sh
 node samples/quickstart/run.mjs --json
 ```
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`：`soilwater_check` 在仓内 `samples/quickstart/input/SW-001-unsafe.json`（土壤与地下水监测台账材料）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入取自仓内 `samples/quickstart` 的提交样例，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 生成 hero，手写 SVG 生成结构图），可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用 hero 与 flow-v5 的深浅双版。
 

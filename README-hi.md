@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर निगरानी रजिस्टर की पंक्ति 1 (S1 सतही मिट्टी, आर्सेनिक, परिणाम 80, सीमा 60, निर्णय «pass») और उसके नीचे SW-005 की तीन-कॉलम जाँच जो 80 > 60 को उस निर्णय के सामने दिखाती है, स्थान पंक्ति 1 · field exceed; एक अंतर, कोई जाँच नहीं छूटी और निर्णय समीक्षक के पास">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png" width="100%" alt="dsh-soilwater-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में soilwater_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और निगरानी-लेजर जाँच रिपोर्ट (1 warn: पंक्ति 1 में pointName और parameter दोनों खाली; HJ 25.1—2019 का clause नंबर इस बार प्राप्त नहीं हुआ और रिपोर्ट स्पष्ट कहती है कि वह उद्धरण नहीं गढ़ती; rule pack द्वारा घोषित सभी जाँचें निष्पादित हुईं)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>soilwater_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी की `samples/quickstart/input/SW-001-unsafe.json` (मृदा और भूजल निगरानी-लेजर सामग्री) है और आउटपुट निगरानी-लेजर जाँच रिपोर्ट (1 warn: पंक्ति 1 में pointName और parameter दोनों खाली; HJ 25.1—2019 का clause नंबर इस बार प्राप्त नहीं हुआ और रिपोर्ट स्पष्ट कहती है कि वह उद्धरण नहीं गढ़ती; rule pack द्वारा घोषित सभी जाँचें निष्पादित हुईं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-soilwater-check
 
-वर्तमान संस्करण `0.2.17`।
+वर्तमान संस्करण `0.2.18`।
 
 **मिट्टी और भूजल निगरानी रजिस्टर की पूर्णता और अंकगणितीय सुसंगति की जाँच करें — आपको यह सूची मिलती है कि कौन-सी पंक्ति, कौन-सा कॉलम और क्या सुधारना है; निर्णय समीक्षक के पास रहता है।**
 
@@ -366,6 +365,8 @@ pnpm pack                                           # प्रकाशित t
 ```sh
 node samples/quickstart/run.mjs --json
 ```
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`: `soilwater_check` रिपॉज़िटरी की `samples/quickstart/input/SW-001-unsafe.json` (मृदा और भूजल निगरानी-लेजर सामग्री) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट रिपॉज़िटरी के `samples/quickstart` नमूनों से हैं और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 नमूना इनपुट `samples/quickstart/input/` में और अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (मुख्य चित्र के लिए Pillow, संरचना आरेख के लिए हाथ से लिखा SVG) से प्रोग्रामेटिक रूप से बनती हैं और दोबारा चलाई जा सकती हैं; पुराना एकल-संस्करण प्रवाह आरेख और डेमो छवियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं, जबकि README केवल मुख्य चित्र और flow-v5 के लाइट/डार्क युग्म का संदर्भ देते हैं।
 

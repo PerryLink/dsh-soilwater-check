@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-hero-en-light.webp" width="100%" alt="dsh-soilwater-check: a la izquierda el nombre y las frases de valor; a la derecha la fila 1 de un registro de monitoreo (S1 suelo superficial, arsénico, resultado 80, límite 60, veredicto «pass»), y debajo la comprobación de tres columnas SW-005 que muestra 80 > 60 frente a ese veredicto, ubicada en la fila 1 · field exceed; una diferencia, ninguna comprobación sin ejecutar y el veredicto en manos del revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-soilwater-check: la llamada soilwater_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de comprobación del libro de seguimiento (1 warn: la fila 1 tiene pointName y parameter vacíos; el número de cláusula de HJ 25.1—2019 no se pudo obtener y el informe declara que no fabrica citas; se ejecutaron todas las comprobaciones declaradas por el paquete de reglas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>soilwater_check</code> — la entrada es el `samples/quickstart/input/SW-001-unsafe.json` del repositorio (material del libro de seguimiento de suelo y aguas subterráneas) y la salida es informe de comprobación del libro de seguimiento (1 warn: la fila 1 tiene pointName y parameter vacíos; el número de cláusula de HJ 25.1—2019 no se pudo obtener y el informe declara que no fabrica citas; se ejecutaron todas las comprobaciones declaradas por el paquete de reglas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-soilwater-check
 
-Versión actual `0.2.17`。
+Versión actual `0.2.18`。
 
 **Verifique un registro de monitoreo de suelo y agua subterránea en cuanto a integridad y coherencia aritmética: obtiene una lista de qué fila, qué columna y qué corregir; el veredicto queda en manos del revisor.**
 
@@ -366,6 +365,8 @@ Ejecución local de la muestra (requiere `pnpm run build` antes para producir `l
 ```sh
 node samples/quickstart/run.mjs --json
 ```
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-soilwater-check-tool-card-2026-12-13.png`: `soilwater_check` se ejecutó de verdad sobre el `samples/quickstart/input/SW-001-unsafe.json` del repositorio (material del libro de seguimiento de suelo y aguas subterráneas) (ejecución local de `tool.execute()` + `tool.output.render()`; las entradas vienen de las muestras `samples/quickstart` del repositorio y la construcción de la entrada está registrada en el `capture.json` contiguo); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 La entrada de la muestra está en `samples/quickstart/input/` y la salida esperada en `samples/quickstart/expected/result.json`. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para la imagen principal y SVG escrito a mano para el diagrama de estructura) y se pueden volver a ejecutar; el diagrama de flujo y las imágenes de demostración de una sola versión permanecen en `docs/assets/` para enlaces externos, mientras que los README solo referencian el par claro/oscuro de la imagen principal y de flow-v5.
 
