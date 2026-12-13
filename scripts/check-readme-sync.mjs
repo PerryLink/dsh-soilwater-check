@@ -1,14 +1,14 @@
 // Five-language README sync gate: every README must carry the same number of
 // `## ` sections as the others, state the published install command, and
 // contain every configuration-table key. Section headings may be translated;
-// README.md is the simplified-Chinese page and README.en.md remains the source
+// README.md is the simplified-Chinese page and README-en.md remains the source
 // for the configuration-key vocabulary.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md']
+const FILES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-soilwater-check'
 
 const failures = []
