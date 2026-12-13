@@ -7,6 +7,8 @@
 
 # dsh-soilwater-check
 
+Versão atual `0.2.17`。
+
 **Verifique um registo de monitorização de solo e águas subterrâneas quanto à integridade e à coerência aritmética — recebe uma lista de que linha, que coluna e o que corrigir; o veredicto fica com o revisor.**
 
 Um plugin verificador só de dados para o DeepSeek Harness: lê um registo de monitorização (o cabeçalho do projeto mais uma linha por ponto e parâmetro), aplica o pacote de regras versionado que inclui (SW-001..SW-008) e lista apenas as diferenças que consegue apontar dentro do material — nunca um veredicto de conformidade, nunca uma atribuição de responsabilidade.
