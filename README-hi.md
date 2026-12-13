@@ -51,9 +51,9 @@ dsh plugin --profile <name> add dsh-soilwater-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check की संरचना: एक ही रजिस्टर तीन क्षेत्रों में जाँचा जाता है — हेडर (SW-007), प्रत्येक पंक्ति के कक्ष (SW-001/002/003/004/008) और पंक्ति-पार या कॉलम-पार संबंध (SW-006 नमूना-संख्या की विशिष्टता, SW-005 परिणाम × सीमा × निर्णय); प्रत्येक अंतर पंक्ति और कॉलम पर लौटता है, issues[] और skipped[] एक ही रिपोर्ट में मिलते हैं, दाईं ओर साक्ष्य-से-गंभीरता नियम और उद्धरण की कमी दिखती है, और निर्णय समीक्षक के पास रहता है">
 </picture>
 
-![dsh-soilwater-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

@@ -7,7 +7,7 @@
 
 # dsh-soilwater-check
 
-当前版本 `0.2.16`。
+当前版本 `0.2.17`。
 
 **核对土壤与地下水监测台账的齐备与算术自洽——输出「哪一行、哪一栏、差什么」的清单，结论留给审核人。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 ## 它是什么
 
-![dsh-soilwater-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-soilwater-check` 读取一份土壤与地下水监测台账——项目表头加每个点位与监测项目一行——核对这份台账自身的齐备与算术：每条记录是否写明点位名称与监测项目、监测结果是否可解析为数值、采样日期是否可解析且不晚于核对日、是否填写了执行标准、超标判定是否与台账自己写的结果和限值的关系相符、样品编号是否重复、表头是否声明项目与监测阶段、监测项目栏是否残留模板占位符。
 

@@ -7,7 +7,7 @@
 
 # dsh-soilwater-check
 
-Current version `0.2.16`.
+Current version `0.2.17`.
 
 **Check a soil and groundwater monitoring register for completeness and arithmetic consistency â€” you get a list of which row, which column, and what to fix; the verdict stays with the reviewer.**
 
@@ -139,9 +139,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-soilwater-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
+![dsh-soilwater-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
