@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-soilwater-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-soilwater-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-soilwater-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-soilwater-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 ## What it is
 
-`dsh-soilwater-check` reads one soil and groundwater monitoring register — the project header plus one row per point and parameter — and checks that register's own completeness and arithmetic: that each row names its point and its parameter, that the recorded result parses as a number, that the sampling date parses and is not later than the check date, that an applicable standard is recorded, that the exceedance verdict agrees with how the result compares to the limit the register itself states, that no sample number is repeated, that the header declares the project and the survey phase, and that no template placeholder survives in the parameter column.
+`dsh-soilwater-check` reads one soil and groundwater monitoring register — the project header plus one row per point and parameter — and checks that register's own completeness and arithmetic: that each row names its point and its parameter, that the recorded result parses as a number, that the sampling date parses and is not later than the check date, that an applicable standard is recorded, that the exceedance verdict agrees with how the result compares to the limit the register itself states, that no sample number is repeated within the same parameter, that the header declares the project and the survey phase, and that no template placeholder survives in the parameter column.
 
 It does not decide compliance, does not find liability, and does not replace the reviewer; it lists only the differences it can point to inside the material.
 
@@ -49,7 +49,7 @@ It does not decide compliance, does not find liability, and does not replace the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check structure: one register checked at three scopes — header (SW-007), each row's cells (SW-001/002/003/004/008), and cross-row or cross-column relations (SW-006 unique sample numbers, SW-005 result × limit × verdict); findings carry a row and column locator, issues[] and skipped[] feed one report, the right column shows the evidence-to-severity rule and the citation gap, and the verdict stays with the reviewer">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check structure: one register checked at three scopes — header (SW-007), each row's cells (SW-001/002/003/004/008), and cross-row or cross-column relations (SW-006 sample-number uniqueness within a parameter, SW-005 result × limit × verdict); findings carry a row and column locator, issues[] and skipped[] feed one report, the right column shows the evidence-to-severity rule and the citation gap, and the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -132,7 +132,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 | `SW-003` | the sampling date parses and is not in the future | warn | principle |
 | `SW-004` | every row records an applicable standard | warn | principle |
 | `SW-005` | the verdict agrees with the result and the limit | warn | principle |
-| `SW-006` | sample numbers are unique inside the register | warn | principle |
+| `SW-006` | sample numbers are unique within the same parameter | warn | principle |
 | `SW-007` | the header names its project and survey phase | warn | principle |
 | `SW-008` | the parameter column holds no unreplaced placeholder | warn | principle |
 
@@ -195,7 +195,7 @@ Rule-level parameters worth knowing:
 
 - `SW-005` `valueField` / `limitField` / `verdictField` / `overValues` / `atMostValues` / `tolerance` — the three columns and the two verdict vocabularies. A verdict outside both lists is reported so a new wording cannot slip through unnoticed.
 - `SW-008` `terms` — the placeholder vocabulary to look for.
-- `SW-001` `fields`, `SW-002` `field`, `SW-003` `field`, `SW-004` `field`, `SW-006` `field`, `SW-007` `fields` — the columns each rule reads; see `rules/soilwater-check.yaml` for the defaults.
+- `SW-001` `fields`, `SW-002` `field`, `SW-003` `field`, `SW-004` `field`, `SW-006` `field`/`secondaryField`, `SW-007` `fields` — the columns each rule reads; see `rules/soilwater-check.yaml` for the defaults.
 
 The shipped default vocabularies (kept verbatim here because the register columns are in Chinese):
 
@@ -266,9 +266,9 @@ Yes. `SW-005` compares the result with the limit the register itself records and
 </details>
 
 <details>
-<summary>The same sample number appears on two rows. Is that an error?</summary>
+<summary>The same sample number appears on two rows for the same parameter. Is that an error?</summary>
 
-`SW-006` reports a repeated sample number, because a repeat breaks the link between the laboratory report and the register; comparison ignores whitespace. Several parameters of one sample sharing one sample number is the intended shape — keep them on separate rows, but do not reuse the row-number column. With no sample-number column at all, the rule reports itself in `skipped` instead of passing silently.
+`SW-006` compares the sample number together with the monitoring parameter, ignoring whitespace: several parameters of one sample sharing one sample number is the intended shape and is not reported; only the same sample number repeated for the same parameter is reported. With no sample-number column at all, the rule reports itself in `skipped` instead of passing silently.
 
 </details>
 
@@ -281,7 +281,7 @@ Yes. `SW-005` compares the result with the limit the register itself records and
 
 ## Security boundaries
 
-This plugin checks a **soil and groundwater monitoring register** for completeness and arithmetic — that each record names its point and parameter, that the result parses as a number, that the sampling date is not in the future, that an applicable standard is recorded, that the exceedance verdict agrees with how the result compares to the limit the register states, that sample numbers are unique, that the register names its project and survey phase, and that no placeholder survives. It does **not** decide whether a site is contaminated, whether remediation is needed, whether remediation targets were met, or whether a survey's conclusions hold.
+This plugin checks a **soil and groundwater monitoring register** for completeness and arithmetic — that each record names its point and parameter, that the result parses as a number, that the sampling date is not in the future, that an applicable standard is recorded, that the exceedance verdict agrees with how the result compares to the limit the register states, that sample numbers are unique within the same parameter, that the register names its project and survey phase, and that no placeholder survives. It does **not** decide whether a site is contaminated, whether remediation is needed, whether remediation targets were met, or whether a survey's conclusions hold.
 
 > ### ⚠️ What this plugin deliberately cannot do
 >
@@ -303,7 +303,7 @@ Around that capability boundary the plugin also keeps these constraints:
 - **It does not check that the limit came from the right standard.** `SW-005` compares only against the limit the register itself states. Whether that limit belongs to the correct standard and land-use category is a substantive question it does not touch.
 - **A result equal to its limit is not treated as exceeding it.** `SW-005` treats equality as "not exceeded"; if your rule treats "equal to the screening value" as exceeding, set `tolerance` slightly below zero or adjust the data.
 - **Detection-limit notation is reported as unparseable.** `SW-002` requires a parseable number; "not detected" is not a number — record the value with a remark, or disable the rule.
-- **Several parameters of one sample must each have their own row.** Sharing one sample number is normal; `SW-006` keys on the sample-number column, so do not reuse the row-number column for it.
+- **Several parameters of one sample must each have their own row.** Sharing one sample number is normal; `SW-006` keys on sample number plus monitoring parameter, so do not reuse the row-number column for it.
 
 ### Troubleshooting
 
@@ -329,7 +329,7 @@ This plugin is a data-only checker that registers a single tool, `soilwater_chec
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a full sampling round use `ptc` |

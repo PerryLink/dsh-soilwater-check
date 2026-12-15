@@ -17,7 +17,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-soilwater-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-soilwater-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-soilwater-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-soilwater-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -43,7 +43,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 *示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
-`dsh-soilwater-check` 读取一份土壤与地下水监测台账——项目表头加每个点位与监测项目一行——核对这份台账自身的齐备与算术：每条记录是否写明点位名称与监测项目、监测结果是否可解析为数值、采样日期是否可解析且不晚于核对日、是否填写了执行标准、超标判定是否与台账自己写的结果和限值的关系相符、样品编号是否重复、表头是否声明项目与监测阶段、监测项目栏是否残留模板占位符。
+`dsh-soilwater-check` 读取一份土壤与地下水监测台账——项目表头加每个点位与监测项目一行——核对这份台账自身的齐备与算术：每条记录是否写明点位名称与监测项目、监测结果是否可解析为数值、采样日期是否可解析且不晚于核对日、是否填写了执行标准、超标判定是否与台账自己写的结果和限值的关系相符、同一监测项目下样品编号是否重复、表头是否声明项目与监测阶段、监测项目栏是否残留模板占位符。
 
 它不判合规、不认定责任、不替代审核人；只列材料内部能逐条指认的差异。
 
@@ -53,7 +53,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check 结构图：同一份台账按三种作用域核对——表头（SW-007）、单行×栏（SW-001/002/003/004/008）、跨行·跨栏（SW-006 样品编号唯一、SW-005 结果×限值×判定）；差异回到行号与栏名，issues[] 与 skipped[] 汇入同一份报告，右侧注明证据分级与引文缺口，结论留给审核人">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="dsh-soilwater-check 结构图：同一份台账按三种作用域核对——表头（SW-007）、单行×栏（SW-001/002/003/004/008）、跨行·跨栏（SW-006 同监测项目样品编号查重、SW-005 结果×限值×判定）；差异回到行号与栏名，issues[] 与 skipped[] 汇入同一份报告，右侧注明证据分级与引文缺口，结论留给审核人">
 </picture>
 
 ## 三步上手
@@ -136,7 +136,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 | `SW-003` | 采样日期可解析且不在未来 | warn | principle |
 | `SW-004` | 每条记录填写了执行标准 | warn | principle |
 | `SW-005` | 超标判定与结果、限值的关系相符 | warn | principle |
-| `SW-006` | 样品编号在台账内唯一 | warn | principle |
+| `SW-006` | 同一监测项目下样品编号在台账内唯一 | warn | principle |
 | `SW-007` | 表头声明项目与监测阶段 | warn | principle |
 | `SW-008` | 监测项目栏无未替换的占位符 | warn | principle |
 
@@ -195,7 +195,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 - `SW-005` `valueField` / `limitField` / `verdictField` / `overValues` / `atMostValues` / `tolerance` —— 三个列名与两份判定词表，默认 `[超标, 是, Y, yes, true, 超出, 不合格]` 与 `[达标, 否, N, no, false, 未超标, 合格]`。判定取值不在两侧清单内时会单独报出，新的措辞不会悄悄漏过。
 - `SW-008` `terms` —— 要查找的占位符词表（默认含 `【`、`】`、`{{`、`XXX`、`待填`、`TBD`、`示例` 等）。
-- `SW-001` `fields`、`SW-002` `field`、`SW-003` `field`、`SW-004` `field`、`SW-006` `field`、`SW-007` `fields` —— 各条规则读取的列名，默认值见 `rules/soilwater-check.yaml`。
+- `SW-001` `fields`、`SW-002` `field`、`SW-003` `field`、`SW-004` `field`、`SW-006` `field`/`secondaryField`、`SW-007` `fields` —— 各条规则读取的列名，默认值见 `rules/soilwater-check.yaml`。
 
 profile patch 覆盖示例：
 
@@ -258,9 +258,9 @@ rows:
 </details>
 
 <details>
-<summary>同一个样品编号出现在两行上，是错吗？</summary>
+<summary>同一监测项目下同一个样品编号出现在两行上，是错吗？</summary>
 
-`SW-006` 会报出重复的样品编号，因为重复会让检测报告与台账对不上；比较时忽略空白字符。同一样品的不同监测项目共用同一个样品编号正是正常情形——各占一行即可，但不要重复使用行号栏。台账里根本没有样品编号栏时，本条会出现在 `skipped` 中，而不是静默通过。
+`SW-006` 按「样品编号 + 监测项目」组合查重并忽略空白字符：同一样品的不同监测项目各占一行、共用同一编号是正常情形，不会报重复；只有同一监测项目下同一编号重复才报出。台账里根本没有样品编号栏时，本条会出现在 `skipped` 中，而不是静默通过。
 
 </details>
 
@@ -273,7 +273,7 @@ rows:
 
 ## 安全边界
 
-本插件核对一份**土壤与地下水监测台账**的齐备性与算术——每条记录是否写明点位与监测参数，结果是否可解析为数值，采样日期是否不在未来，是否记录适用标准，超标判定结论是否与「结果相对于台账写明限值的比较结果」一致，样品编号是否唯一，台账是否写明其项目与监测阶段，以及是否残留占位符。它**不**判定场地是否受到污染、是否需要修复、修复目标是否达到，或某次调查的结论是否成立。
+本插件核对一份**土壤与地下水监测台账**的齐备性与算术——每条记录是否写明点位与监测参数，结果是否可解析为数值，采样日期是否不在未来，是否记录适用标准，超标判定结论是否与「结果相对于台账写明限值的比较结果」一致，同一监测项目下样品编号是否唯一，台账是否写明其项目与监测阶段，以及是否残留占位符。它**不**判定场地是否受到污染、是否需要修复、修复目标是否达到，或某次调查的结论是否成立。
 
 > ### ⚠️ 本插件刻意做不到哪些事
 >
@@ -295,7 +295,7 @@ rows:
 - **不核对限值是否取自正确的标准。** `SW-005` 只与台账自己写的限值比较。该限值是否属于正确的标准与用地类别，是它不触碰的实质问题。
 - **等于限值不算超标。** 判定 `SW-005` 时等号按「未超过」处理；若本机构口径把「等于筛选值」视为超标，请把 `tolerance` 略微调到零以下，或调整数据。
 - **检出限写法会被判为不可解析。** `SW-002` 要求可解析的数值；`未检出` 不是数字，请把数值连同备注记录，或停用该条。
-- **同一样品的多个参数必须各占一行。** 它们共用样品编号是正常的；`SW-006` 以样品编号栏为键，不要把行号栏当样品编号用。
+- **同一样品的多个参数必须各占一行。** 它们共用样品编号是正常的；`SW-006` 按「样品编号 + 监测项目」组合查重，不要把行号栏当样品编号用。
 
 ### 排障
 
@@ -321,7 +321,7 @@ rows:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |

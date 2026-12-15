@@ -17,7 +17,7 @@ Un plugin verificador de solo datos para DeepSeek Harness: lee un registro de mo
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-soilwater-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-soilwater-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-soilwater-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-soilwater-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-soilwater-check
 
 ## Qué es
 
-`dsh-soilwater-check` lee un registro de monitoreo de suelo y agua subterránea —la cabecera del proyecto más una fila por punto y parámetro— y comprueba la integridad y la aritmética de ese mismo registro: que cada fila nombre su punto y su parámetro, que el resultado registrado se pueda analizar como número, que la fecha de muestreo se pueda analizar y no sea posterior a la fecha de verificación, que se registre una norma aplicable, que el veredicto de superación concuerde con la relación entre el resultado y el límite que el propio registro declara, que no se repita ningún número de muestra, que la cabecera declare el proyecto y la fase de monitoreo, y que no quede ningún marcador de plantilla en la columna del parámetro.
+`dsh-soilwater-check` lee un registro de monitoreo de suelo y agua subterránea —la cabecera del proyecto más una fila por punto y parámetro— y comprueba la integridad y la aritmética de ese mismo registro: que cada fila nombre su punto y su parámetro, que el resultado registrado se pueda analizar como número, que la fecha de muestreo se pueda analizar y no sea posterior a la fecha de verificación, que se registre una norma aplicable, que el veredicto de superación concuerde con la relación entre el resultado y el límite que el propio registro declara, que no se repita ningún número de muestra dentro del mismo parámetro, que la cabecera declare el proyecto y la fase de monitoreo, y que no quede ningún marcador de plantilla en la columna del parámetro.
 
 No decide el cumplimiento, no atribuye responsabilidades y no sustituye al revisor; solo enumera las diferencias que puede señalar dentro del material.
 
@@ -49,7 +49,7 @@ No decide el cumplimiento, no atribuye responsabilidades y no sustituye al revis
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-soilwater-check: un mismo registro revisado en tres ámbitos — cabecera (SW-007), celdas de cada fila (SW-001/002/003/004/008) y relaciones entre filas o columnas (SW-006 unicidad de la muestra, SW-005 resultado × límite × veredicto); cada diferencia vuelve a su fila y columna, issues[] y skipped[] alimentan un solo informe, la columna derecha muestra la relación entre evidencia y gravedad y el hueco de citas, y el veredicto queda en manos del revisor">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-soilwater-check: un mismo registro revisado en tres ámbitos — cabecera (SW-007), celdas de cada fila (SW-001/002/003/004/008) y relaciones entre filas o columnas (SW-006 unicidad del número de muestra dentro del parámetro, SW-005 resultado × límite × veredicto); cada diferencia vuelve a su fila y columna, issues[] y skipped[] alimentan un solo informe, la columna derecha muestra la relación entre evidencia y gravedad y el hueco de citas, y el veredicto queda en manos del revisor">
 </picture>
 
 ![dsh-soilwater-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-soilwater-check/main/docs/assets/dsh-soilwater-check-demo.gif)
@@ -136,7 +136,7 @@ Todos los plugins de PerryLink se listan en el mercado integrado de DSH Desktop:
 | `SW-003` | la fecha de muestreo se analiza y no es futura | warn | principle |
 | `SW-004` | cada fila registra una norma aplicable | warn | principle |
 | `SW-005` | el veredicto concuerda con el resultado y el límite | warn | principle |
-| `SW-006` | los números de muestra son únicos en el registro | warn | principle |
+| `SW-006` | los números de muestra son únicos dentro del mismo parámetro | warn | principle |
 | `SW-007` | la cabecera nombra el proyecto y la fase de monitoreo | warn | principle |
 | `SW-008` | la columna del parámetro no conserva marcadores sin sustituir | warn | principle |
 
@@ -266,9 +266,9 @@ Sí. `SW-005` compara el resultado con el límite que el propio registro declara
 </details>
 
 <details>
-<summary>El mismo número de muestra aparece en dos filas. ¿Es un error?</summary>
+<summary>El mismo número de muestra aparece en dos filas para el mismo parámetro. ¿Es un error?</summary>
 
-`SW-006` informa de un número de muestra repetido, porque la repetición rompe el enlace entre el informe del laboratorio y el registro; la comparación ignora los espacios. Varios parámetros de una misma muestra que comparten un número de muestra es la forma prevista: manténgalos en filas separadas, pero no reutilice la columna del número de fila. Si no hay columna de número de muestra, la regla se informa en `skipped` en lugar de pasar en silencio.
+`SW-006` compara el número de muestra junto con el parámetro de monitoreo, ignorando los espacios: varios parámetros de una misma muestra que comparten un número de muestra es la forma prevista y no se informa; solo se informa el mismo número repetido para el mismo parámetro. Si no hay columna de número de muestra, la regla se informa en `skipped` en lugar de pasar en silencio.
 
 </details>
 
@@ -303,7 +303,7 @@ En torno a ese límite de capacidad, el plugin también respeta estas restriccio
 - **No comprueba que el límite provenga de la norma correcta.** `SW-005` solo compara con el límite que el propio registro declara. Si ese límite pertenece a la norma y a la categoría de uso del suelo correctas es una cuestión sustantiva que no toca.
 - **Un resultado igual a su límite no se trata como superación.** `SW-005` trata la igualdad como «no superado»; si su criterio considera que «igual al valor de cribado» supera, ajuste `tolerance` ligeramente por debajo de cero o ajuste los datos.
 - **La notación de límite de detección se informa como no analizable.** `SW-002` exige un número analizable; «no detectado» no es un número: registre el valor con una observación, o desactive la regla.
-- **Varios parámetros de una muestra deben tener su propia fila.** Compartir un número de muestra es normal; `SW-006` usa como clave la columna del número de muestra, así que no reutilice la columna del número de fila.
+- **Varios parámetros de una muestra deben tener su propia fila.** Compartir un número de muestra es normal; `SW-006` usa como clave el número de muestra más el parámetro, así que no reutilice la columna del número de fila.
 
 ### Solución de problemas
 
@@ -329,7 +329,7 @@ Este plugin es un verificador de solo datos que registra una única herramienta,
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` se declara como `>=0.2.1-0 <0.3.0`** y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. **`engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`** y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para una ronda de muestreo completa use `ptc` |
