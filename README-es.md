@@ -6,7 +6,7 @@
 
 # dsh-soilwater-check
 
-Versión actual `0.2.20`。
+Versión actual `0.2.21`。
 
 **Verifique un registro de monitoreo de suelo y agua subterránea en cuanto a integridad y coherencia aritmética: obtiene una lista de qué fila, qué columna y qué corregir; el veredicto queda en manos del revisor.**
 

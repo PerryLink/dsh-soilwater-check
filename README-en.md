@@ -6,7 +6,7 @@
 
 # dsh-soilwater-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check a soil and groundwater monitoring register for completeness and arithmetic consistency — you get a list of which row, which column, and what to fix; the verdict stays with the reviewer.**
 
