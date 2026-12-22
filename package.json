@@ -1,6 +1,6 @@
 {
   "name": "dsh-soilwater-check",
-  "version": "0.2.22",
+  "version": "0.2.23",
   "description": "核对土壤与地下水监测台账的点位、监测项目、数值格式、采样日期与超标判定算术自洽性，输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
