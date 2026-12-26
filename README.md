@@ -28,17 +28,26 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-soilwater-check
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/SW-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在本地仓库或插件目录运行自带的最小样例脚本：
 
 ```bash
 node samples/quickstart/run.mjs --json
 ```
 
-2. 默认样例读取 `samples/quickstart/input/SW-001-unsafe.json`，预期返回：
+3. 默认样例读取 `samples/quickstart/input/SW-001-unsafe.json`，预期返回：
 
 ```json
 {"tool":"soilwater_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":0}
 ```
+
+**首跑对话示例**：*「用 `soilwater_check` 核验 `samples/quickstart/input/SW-001-unsafe.json`，检查土水监测数值格式、采样日期与超标结论自洽性。」*
 
 ![快速上手运行效果](docs/assets/quickstart.png)
 

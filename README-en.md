@@ -28,17 +28,26 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-soilwater-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SW-001-unsafe.json`)*
+
+
 2. Run the bundled minimal sample script from the repository root:
 
 ```bash
 node samples/quickstart/run.mjs --json
 ```
 
-2. Using `samples/quickstart/input/SW-001-unsafe.json`, the expected JSON output is:
+3. Using `samples/quickstart/input/SW-001-unsafe.json`, the expected JSON output is:
 
 ```json
 {"tool":"soilwater_check","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":0}
 ```
+
+**First-run chat prompt:** *"Run `soilwater_check` on `samples/quickstart/input/SW-001-unsafe.json` to verify numeric monitoring results, sampling dates, and exceedance flags."*
 
 ![Quickstart output](docs/assets/quickstart.png)
 
